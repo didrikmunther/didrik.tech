@@ -7,6 +7,11 @@
 <meta property="og:url" content="{{ seo.canonicalUrl }}">
 <meta property="og:image" content="{{ seo.imageUrl }}">
 <meta property="og:image:alt" content="{{ coverImgAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ postTitle }}">
+<meta name="twitter:description" content="{{ seo.description }}">
+<meta name="twitter:image" content="{{ seo.imageUrl }}">
+<meta name="twitter:image:alt" content="{{ coverImgAlt }}">
 <script type="application/ld+json">{{ seo.articleJson | safe }}</script>
 
 <script src="/static/splide.min.js"></script>
@@ -49,7 +54,8 @@
                         <img
                             class="jarallax-img w-full"
                             src="{{ coverImg }}"
-                            alt="{{ coverImgAlt || title }}">
+                            alt="{{ coverImgAlt || title }}"
+                            {% if coverWidth %}width="{{ coverWidth }}" height="{{ coverHeight }}"{% endif %}>
                     <!-- </div> -->
                 </div>
                 <div class="px-8 xl:px-32 w-full absolute bottom-0 translate-y-50">
