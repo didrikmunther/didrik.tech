@@ -2,6 +2,7 @@ const { execFileSync } = require('child_process');
 const path = require('path');
 
 const getYaml = require('../_helpers/getYalm');
+const imageSize = require('../_helpers/imageSize');
 
 const root = path.join(__dirname, '../..');
 
@@ -45,7 +46,8 @@ module.exports = async (site, cb) => {
                 .filter(Boolean).map(image => absoluteUrl(image));
             const images = [...new Set([
                 ...featuredImages,
-                ...(page.sitemapImages || []).map(image => absoluteUrl(image))
+                ...(page.sitemapImages || []).map(image => absoluteUrl(image)),
+                ...(page.authorImg ? [absoluteUrl(page.authorImg)] : [])
             ])];
             const description = page.description || 'Didrik Munther IT & Datakonsult AB';
             const article = page.postTitle ? {
@@ -67,8 +69,20 @@ module.exports = async (site, cb) => {
                 }
             } : null;
 
+            const readSize = src => {
+                try {
+                    const { width, height } = imageSize(path.join(root, src.replace(/^\//, '')));
+                    return { width, height };
+                } catch {
+                    return null;
+                }
+            };
+            const coverSize = page.coverImg ? readSize(page.coverImg) : null;
+
             return {
                 ...page,
+                coverWidth: coverSize && coverSize.width,
+                coverHeight: coverSize && coverSize.height,
                 seo: {
                     canonicalUrl,
                     language,
