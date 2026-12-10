@@ -115,3 +115,29 @@ test('article JSON-LD preserves titles without allowing a closing script tag', a
     assert(!pages[0].seo.articleJson.includes('<'));
     assert.equal(JSON.parse(pages[0].seo.articleJson).headline, headline);
 });
+
+test('regular pages have a link preview with the site share image', () => {
+    for (const url of ['/', '/projects/', '/contact/', '/blog/']) {
+        const tags = head(readPage(url));
+        const meta = property => {
+            const match = tags.match(new RegExp(`<meta (?:property|name)="${property}" content="([^"]*)">`));
+            assert(match, `${url} is missing ${property}`);
+            return match[1];
+        };
+        assert.equal(meta('og:type'), 'website');
+        assert.equal(meta('og:url'), origin + url);
+        assert.equal(meta('og:image'), origin + '/static/og-image.jpg');
+        assert.equal(meta('twitter:card'), 'summary_large_image');
+        assert(meta('og:title').startsWith('Didrik Munther'));
+        assert(meta('og:description').length > 50, `${url} needs a real description`);
+    }
+    assert(fs.existsSync(path.join(site, 'static/og-image.jpg')));
+});
+
+test('blog posts keep their own preview, not the site default', () => {
+    for (const post of posts) {
+        const tags = head(readPage(`/blog/${post}/`));
+        assert.equal((tags.match(/property="og:image"/g) || []).length, 1, post);
+        assert(!tags.includes('og:type" content="website"'), post);
+    }
+});
