@@ -29,6 +29,17 @@ projects:
       - A React preprocessor that turns a <Generate> tag into a real component, with static analysis to infer the props it should take.
       - A VS Code extension adds Generate and Patch code lenses. Built in 48 hours at the European Builders' League in Stockholm.
 
+  - title: 'Eventro'
+    id: 'eventro'
+    year: '2024'
+    tech: 'Next.js · TypeScript · PostgreSQL'
+    img: './static/eventro.webp'
+    url: 'https://eventro.se/'
+    target: '_blank'
+    text:
+      - One platform for career fairs and association events. CRM, recruitment, exhibitor portal, orders and events, all in one place and one database.
+      - I co-founded Eventro with people who have run THS Armada, and I build the platform.
+
   - title: 'Miking LSP'
     id: 'mikinglsp'
     year: '2024'
