@@ -156,3 +156,12 @@ test('the Miking LSP card links to its repo and the thesis', () => {
     assert(card.includes('href="https://kth.diva-portal.org/smash/record.jsf?pid=diva2:1957912"'), 'thesis link');
     assert(card.includes('href="https://marketplace.visualstudio.com/items?itemName=didrikmunther.mcore"'), 'extension link kept');
 });
+
+test('a project can name its link, and the rest keep the default label', () => {
+    const eventro = html.match(/<a href="https:\/\/eventro\.se\/"[^>]*>\s*<div[^>]*>([^<]*)<\/div>/);
+    assert(eventro, 'the Eventro card links to eventro.se');
+    assert.equal(eventro[1], 'Eventro: career fair and event platform');
+    assert(!/<a href="https:\/\/eventro\.se\/"[^>]*rel=/.test(html), 'the Eventro link is a plain followed link');
+    const labelled = projects.filter(project => project.linkLabel).length;
+    assert.equal((html.match(/>Show project</g) || []).length, projects.length - labelled);
+});

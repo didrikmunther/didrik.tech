@@ -26,7 +26,7 @@
         </a>
         {% endif %}
         <a href="{{project.url}}"{% if project.target %} target="{{project.target}}"{% endif %}{% if project.linkDescription and not project.run %} aria-describedby="project-{{project.id}}-description"{% endif %}>
-          <div class="p-4 font-bold text-blue-700 bg-white inline-block">{{ translation.texts.project_show }}</div>
+          <div class="p-4 font-bold text-blue-700 bg-white inline-block">{{ project.linkLabel or translation.texts.project_show }}</div>
         </a>
         {% for link in project.links %}
         <a href="{{link.url}}" target="_blank" class="timeline-link">{{link.label}}</a>

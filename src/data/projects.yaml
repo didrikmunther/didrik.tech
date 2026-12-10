@@ -35,6 +35,7 @@ projects:
     tech: 'Next.js · TypeScript · PostgreSQL'
     img: './static/eventro.webp'
     url: 'https://eventro.se/'
+    linkLabel: 'Eventro: career fair and event platform'
     target: '_blank'
     text:
       - One platform for career fairs and association events. CRM, recruitment, exhibitor portal, orders and events, all in one place and one database.
