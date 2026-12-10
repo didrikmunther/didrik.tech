@@ -141,3 +141,12 @@ test('blog posts keep their own preview, not the site default', () => {
         assert(!tags.includes('og:type" content="website"'), post);
     }
 });
+
+test('page titles lead with the name, not the company', () => {
+    for (const url of urls) {
+        const title = head(readPage(url)).match(/<title>([^<]*)<\/title>/)[1];
+        assert(title.startsWith('Didrik Munther'), `${url}: ${title}`);
+        assert(!title.includes('Datakonsult'), `${url}: ${title}`);
+    }
+    assert.equal(head(readPage('/')).match(/<title>([^<]*)<\/title>/)[1], 'Didrik Munther');
+});

@@ -49,7 +49,7 @@ module.exports = async (site, cb) => {
                 ...(page.sitemapImages || []).map(image => absoluteUrl(image)),
                 ...(page.authorImg ? [absoluteUrl(page.authorImg)] : [])
             ])];
-            const description = page.description || 'Didrik Munther IT & Datakonsult AB';
+            const description = page.description || 'Didrik Munther';
             const article = page.postTitle ? {
                 '@context': 'https://schema.org',
                 '@type': 'BlogPosting',
